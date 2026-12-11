@@ -1,0 +1,14 @@
+<!-- Additions made to /var/ossec/etc/ossec.conf on the Wazuh manager.
+     Paste inside the existing <ossec_config> ... </ossec_config> block. -->
+
+<command>
+  <name>win-block-ip</name>
+  <executable>win-block-ip.cmd</executable>
+</command>
+
+<active-response>
+  <disabled>no</disabled>
+  <command>win-block-ip</command>
+  <location>local</location>
+  <rules_id>100101,100200</rules_id>
+</active-response>

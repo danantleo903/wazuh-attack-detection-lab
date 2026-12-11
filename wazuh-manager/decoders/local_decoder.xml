@@ -1,0 +1,9 @@
+<decoder name="win-fw-block">
+  <prematch>^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} DROP</prematch>
+</decoder>
+
+<decoder name="win-fw-block-fields">
+  <parent>win-fw-block</parent>
+  <regex>DROP (\S+) (\S+) (\S+) \S+ (\d+)</regex>
+  <order>protocol, srcip, dstip, dstport</order>
+</decoder>

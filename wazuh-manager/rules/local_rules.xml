@@ -1,0 +1,25 @@
+<group name="local,">
+  <rule id="100100" level="3">
+    <decoded_as>win-fw-block-fields</decoded_as>
+    <description>Windows Firewall blocked a connection from $(srcip)</description>
+    <group>firewall,</group>
+  </rule>
+
+  <rule id="100101" level="10" frequency="10" timeframe="60">
+    <if_matched_sid>100100</if_matched_sid>
+    <same_source_ip />
+    <ignore>120</ignore>
+    <description>Possible port scan: $(srcip) triggered 10+ blocked connections in 60s</description>
+    <mitre><id>T1046</id></mitre>
+    <group>recon,attack,</group>
+  </rule>
+
+  <rule id="100200" level="10" frequency="3" timeframe="120">
+    <if_matched_sid>60122</if_matched_sid>
+    <same_source_ip />
+    <ignore>120</ignore>
+    <description>Possible brute force: $(srcip) had 3+ failed logons in 120s</description>
+    <mitre><id>T1110.001</id></mitre>
+    <group>authentication_failures,attacks,</group>
+  </rule>
+</group>
